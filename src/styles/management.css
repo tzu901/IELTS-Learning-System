@@ -1,0 +1,305 @@
+.management-page {
+  display: grid;
+  gap: 44px;
+  min-width: 0;
+}
+
+.management-header h1,
+.management-panel :is(h2, h3, p) {
+  margin: 0;
+}
+
+.management-panel {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  align-content: start;
+  overflow-wrap: anywhere;
+}
+
+.management-panel h2 {
+  font-size: var(--text-lg);
+  font-weight: 300;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.management-panel h3 {
+  font-size: var(--text-md);
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.management-panel :is(small, .management-small) {
+  font-size: var(--text-xs);
+}
+
+.management-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 44px 56px;
+}
+
+.management-form {
+  display: grid;
+  gap: 14px;
+}
+
+.management-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+
+.management-band-inputs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.management-panel label {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.management-panel :is(input:not([type=file]), select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+}
+
+.management-panel textarea {
+  resize: vertical;
+}
+
+.management-form > button {
+  justify-self: start;
+}
+
+.management-section-head,
+.management-mock .section-head,
+.management-actions,
+.management-mock .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.management-section-head,
+.management-mock .section-head {
+  justify-content: space-between;
+}
+
+.management-count {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.management-bands {
+  display: grid;
+  gap: 14px;
+  margin-block: 2px 4px;
+}
+
+.management-band-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.management-table-wrap {
+  min-width: 0;
+  overflow: auto;
+}
+
+.management-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--text-sm);
+}
+
+.management-table :is(th, td) {
+  padding: 9px 10px;
+  min-width: 76px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.management-table :is(th, td):first-child {
+  min-width: 132px;
+}
+
+.management-table :is(th, td):nth-child(2) {
+  min-width: 170px;
+}
+
+.management-table td small,
+.management-row small,
+.management-mock small {
+  display: block;
+  color: var(--ink-muted);
+}
+
+.management-row,
+.management-card,
+.management-atlas {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.management-row {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.management-row time {
+  white-space: nowrap;
+}
+
+.management-card {
+  display: grid;
+  gap: 6px;
+}
+
+.management-panel details summary {
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.management-panel details[open] > :is(p:not(:first-child), .management-actions) {
+  margin-top: 10px;
+}
+
+.management-record-copy {
+  white-space: pre-wrap;
+}
+
+.management-panel blockquote {
+  margin: 10px 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--rule);
+}
+
+.management-vocabulary {
+  justify-self: start;
+}
+
+.management-restore {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-control);
+  background: var(--caution-bg);
+}
+
+.management-restore[hidden],
+.management-panel #import[hidden] {
+  display: none;
+}
+
+.management-atlas a {
+  display: inline-block;
+  margin-top: 9px;
+}
+
+.management-mock label {
+  width: min(100%, 35rem);
+}
+
+.management-mock input {
+  padding: 8px 11px;
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.management-mock > .spaced:not(.actions) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+}
+
+.management-mock .result-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+
+.management-mock .grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.management-mock [data-mock-timer] {
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.management-mock button {
+  padding: 8px 18px;
+  min-height: 40px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.management-mock button.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+.management-mock button:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+.management-mock button.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.management-mock button:disabled {
+  cursor: default;
+  opacity: .56;
+}
+
+.management-mock [data-mock-status]:empty {
+  display: none;
+}
+
+@media (max-width: 1040px) {
+  .management-band-inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .management-grid,
+  .management-mock > .spaced:not(.actions) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 430px) {
+  .management-fields:not(.management-band-inputs) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

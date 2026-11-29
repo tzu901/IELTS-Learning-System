@@ -1,0 +1,18 @@
+.panel.pp-feature{border-top:0;padding-top:0}
+.pp-feature h2{font-size:var(--text-xl);font-weight:300;letter-spacing:-.035em;margin-top:2px}
+.pp-modes{margin-top:24px;gap:0 48px}
+.pp-modes>div{border-top:1px solid var(--line);padding-top:16px}
+.pp-modes button{margin-top:8px}
+.pp-sessionbar{display:flex;justify-content:space-between;gap:16px;border-radius:var(--radius-pill);background:var(--surface-tint);color:var(--ink);padding:10px 20px;font-size:var(--text-sm);font-weight:500;font-variant-numeric:tabular-nums}
+.pp-exam{align-items:start}
+.pp-passage p{font-size:1.0625rem;line-height:1.75}
+.pp-passage p b{display:inline-grid;place-items:center;min-width:1.5rem;color:var(--ink-muted);font:600 var(--text-xs)/1.4 var(--font-sans);margin-right:4px}
+.pp-question{border-top:1px solid var(--line);padding-top:12px}
+.pp-question small{display:block;margin:2px 0 6px}
+.pp-official a{font-weight:500}
+.pp-controls{margin-top:10px}
+.pp-book-group{margin-top:16px}
+.pp-book-group h3{margin-bottom:5px}
+.pp-book-group .grow{min-width:0;overflow-wrap:anywhere}
+.pp-book-group button{flex-shrink:0}
+mark{background:var(--highlight);color:var(--on-highlight);padding:0 .12em;border-radius:.15em}

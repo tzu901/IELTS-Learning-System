@@ -1,0 +1,12 @@
+/upstream/
+/private-data/
+/.env
+/.env.*
+__pycache__/
+*.pyc
+/output/
+/node_modules/
+/.playwright-cli/
+/web/build/
+/src/generated/
+/cache/

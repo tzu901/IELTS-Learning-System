@@ -1,0 +1,41 @@
+/* Cambridge mock template on the Mock tests page. Colours come from tokens only. */
+.cam-panel { display: grid; gap: 16px; margin-bottom: 32px; }
+.cam-panel h2 { font-size: var(--text-lg); font-weight: 300; letter-spacing: -.02em; }
+.cam-pick { display: flex; flex-wrap: wrap; gap: 12px; }
+.cam-pick label { display: grid; gap: 6px; color: var(--ink-muted); font-size: var(--text-sm); }
+.cam-pick .ui-field { width: 8rem; }
+.cam-row { align-items: center; gap: 12px; }
+.cam-row > div { flex: 1; }
+.cam-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.cam-title { display: grid; flex: 1 1 220px; }
+.cam-clock { font: 300 1.75rem/1 var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.cam-clock[data-over=true] { color: var(--danger-ink); }
+.cam-materials { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.cam-materials .ui-button { position: relative; }
+.cam-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.cam-materials .ui-button:has(.cam-file:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.cam-sheet {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(10, auto);
+  grid-auto-flow: column; gap: 8px 18px;
+}
+.cam-cell { display: flex; align-items: center; gap: 8px; }
+.cam-cell span { min-width: 1.6rem; color: var(--ink-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; text-align: right; }
+.cam-cell .ui-field { flex: 1; min-height: 38px; padding-block: .35rem; }
+.cam-key { display: grid; gap: 16px; }
+.cam-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.cam-panel .cam-score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; font-size: 2.25rem; }
+.cam-score small { color: var(--ink-muted); font-size: var(--text-md); }
+.cam-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
+.cam-results li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: var(--text-sm); }
+.cam-results li[data-ok=false] .cam-n { background: var(--danger-bg); color: var(--danger-ink); }
+.cam-n {
+  display: inline-grid; place-items: center; min-width: 2rem; padding: 2px 6px; border-radius: var(--radius-pill);
+  background: var(--success-bg); color: var(--success-ink); font-variant-numeric: tabular-nums;
+}
+.cam-mistake { display: flex; flex-basis: 100%; flex-wrap: wrap; gap: 6px; }
+.cam-mistake .ui-field { min-height: 36px; padding-block: .3rem; }
+
+@media (max-width: 760px) {
+  .cam-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(20, auto); }
+}
+.cam-link { padding: 0; color: var(--link); font-size: var(--text-xs); text-decoration: underline; text-underline-offset: 3px; }

@@ -1,0 +1,58 @@
+/* Four tall cards: a soft colour field on top, the title at the bottom-left. */
+.practice-list { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.practice-tile {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; min-height: clamp(320px, 32vw, 440px);
+  padding: 22px 22px 24px; border-radius: var(--radius-card); background: var(--surface-tint); color: var(--ink); text-decoration: none;
+  transition: translate .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s;
+}
+.practice-tile:hover { translate: 0 -4px; box-shadow: var(--shadow-sm); }
+.practice-art {
+  position: absolute; z-index: -1; inset: 6px 6px auto; height: 56%; border-radius: 8px;
+  background: var(--bg); transition: scale .9s cubic-bezier(.2,.7,.2,1);
+}
+.practice-tile:hover .practice-art { scale: 1.03; }
+.practice-tile[data-skill=reading] .practice-art {
+  background: radial-gradient(80% 90% at 18% 12%, var(--aurora-1), transparent 70%), radial-gradient(70% 80% at 92% 88%, var(--aurora-3), transparent 70%), var(--bg);
+}
+.practice-tile[data-skill=listening] .practice-art {
+  background: radial-gradient(80% 90% at 82% 14%, var(--aurora-2), transparent 70%), radial-gradient(70% 80% at 10% 90%, var(--aurora-4), transparent 70%), var(--bg);
+}
+.practice-tile[data-skill=writing] .practice-art {
+  background: radial-gradient(80% 90% at 20% 88%, var(--aurora-3), transparent 70%), radial-gradient(70% 80% at 86% 12%, var(--aurora-1), transparent 70%), var(--bg);
+}
+.practice-tile[data-skill=speaking] .practice-art {
+  background: radial-gradient(80% 90% at 50% 0%, var(--aurora-4), transparent 70%), radial-gradient(70% 80% at 50% 100%, var(--aurora-2), transparent 70%), var(--bg);
+}
+.practice-go {
+  position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 38px; height: 38px;
+  border-radius: 50%; background: var(--glass-strong); color: var(--ink); box-shadow: var(--shadow-xs);
+  transition: rotate .4s cubic-bezier(.2,.7,.2,1);
+}
+.practice-go svg { width: 16px; height: 16px; }
+.practice-tile:hover .practice-go { rotate: -45deg; }
+.practice-copy { min-width: 0; }
+.practice-tile h2 { font: 300 2rem/1.05 var(--font-sans); letter-spacing: -.04em; }
+:lang(zh-TW) .practice-tile h2 { letter-spacing: -.01em; }
+.practice-tile p { min-height: 3em; margin-top: 10px; color: var(--ink-muted); font-size: var(--text-sm); line-height: 1.5; }
+
+.quiet-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.quiet-links a {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 18px;
+  border: 1px solid var(--glass-line); border-radius: var(--radius-pill); background: var(--glass);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  color: var(--ink); font-size: var(--text-sm); text-decoration: none; transition: background-color .2s;
+}
+.quiet-links a:hover { background: var(--surface); }
+
+@media (max-width: 1100px) {
+  .practice-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .practice-tile { min-height: 300px; }
+}
+@media (max-width: 600px) {
+  .practice-list { grid-template-columns: 1fr; }
+  .practice-tile { min-height: 220px; }
+  .practice-art { height: 46%; }
+  .practice-tile h2 { font-size: 1.75rem; }
+  .practice-tile p { min-height: 0; }
+}
