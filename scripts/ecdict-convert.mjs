@@ -69,6 +69,13 @@ export function ecdictMeaning(translation, convert) {
   return kept.length ? convert(kept.join("；")) : "";
 }
 
-export const ecdictIpa = phonetic => phonetic.trim()
-  .replaceAll("ә", "ə").replaceAll("є", "ɛ").replaceAll("'", "ˈ").replaceAll(":", "ː")
-  .replace(/[.,]/g, "ˌ");
+const ipaAllowed = /^(?:[a-zɑæɒɔəɛɜɪʊʌθðŋʃʒɡˈˌː]|\(r\))*$/;
+
+// Keep the first of several pronunciations, normalise to IPA marks, and drop anything unrecognised.
+export function ecdictIpa(phonetic) {
+  const first = phonetic.split(/,\s|;/)[0].trim()
+    .replaceAll("ә", "ə").replaceAll("є", "ɛ").replaceAll("ε", "ɛ").replaceAll("^", "ɡ")
+    .replaceAll("'", "ˈ").replaceAll(":", "ː")
+    .replace(/[.,](?=\p{L})/gu, "ˌ");
+  return ipaAllowed.test(first) ? first : "";
+}

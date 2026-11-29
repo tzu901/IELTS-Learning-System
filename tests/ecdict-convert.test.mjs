@@ -17,6 +17,13 @@ test("phonetics use IPA stress and length marks", () => {
   assert.equal(ecdictIpa(".aut'deitid"), "ˌautˈdeitid");
   assert.equal(ecdictIpa("bli:d"), "bliːd");
   assert.equal(ecdictIpa(""), "");
+  assert.equal(ecdictIpa("i^'zistiŋ"), "iɡˈzistiŋ");
+  assert.equal(ecdictIpa("'helθkεә"), "ˈhelθkɛə");
+  assert.equal(ecdictIpa("'egәu, 'i:gәu"), "ˈegəu");
+  assert.equal(ecdictIpa("tʃænt, tʃɑ:nt"), "tʃænt");
+  assert.equal(ecdictIpa("ik,speri'mentәl"), "ikˌsperiˈmentəl");
+  assert.equal(ecdictIpa("f" + String.fromCharCode(92) + ":st"), "");
+  assert.equal(ecdictIpa("kεә(r)"), "kɛə(r)");
 });
 test("the supplement keeps unknown, lower-case, less common IELTS words", () => {
   const row = over => ({ word: "placid", tag: "gre ielts", oxford: "", frq: "12548", ...over });
