@@ -7,7 +7,7 @@ import { wordLevels } from "./word-level.js";
 import { mergeDecks } from "./bank-merge.js";
 import ecdictUrl from "../../generated/ecdict-vocabulary.json?url";
 export { default as atlasNoticesUrl } from "../../generated/atlas-vocabulary-notices.txt?url";
-export { default as ecdictNoticesUrl } from "../../generated/ecdict-vocabulary-notices.txt?url";
+export { default as ecdictNoticesUrl } from "../../generated/ecdict-vocabulary-notices.txt?url&no-inline";
 
 export { wordLevels };
 // Words the user added themselves have no level unless they are also in the Atlas or starter lists.
@@ -69,7 +69,7 @@ export function buildStudyBank(records, atlasRows = noRows, ecdictRows = noRows)
     {
       rows: ecdictRows,
       make: entry => ({ id: "vocab-ecdict-" + slug(vocabularyKey(entry.cue)), kind: "error", data: {
-        ...entry, skill: "Vocabulary", source: "ECDICT", deck: "ecdict", vocabNew: true,
+        ...entry, skill: "Vocabulary", source: "ECDICT", deck: "ecdict", starter: true, vocabNew: true,
       } }),
     },
   ], vocabularyKey);
