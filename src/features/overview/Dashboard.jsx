@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from "react";
 import {gsap} from "gsap";
 import {useGSAP} from "@gsap/react";
 import {addDays, dateText, dayPlan, daysBetween, dueErrors, freshScore, isVocabulary, overall, priorities,
-  profile, skills, vocabularyQueue, weekStart, weeklyStudy} from "../../../web/model.mjs";
+  profile, skills, vocabularyQueue, weekStart, weeklyStudy} from "../../shared/model.mjs";
 import {Icon} from "../../shared/components/Icon.jsx";
 import {BandRuler} from "../../shared/components/BandRuler.jsx";
 import {atLevel,buildStudyBank,newVocabularyLimit,useAtlasVocabulary,vocabularyLevel} from "../vocabulary/vocabulary-data.js";

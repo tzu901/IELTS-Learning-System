@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { Converter } from "opencc-js/cn2t";
-import { vocabularyKey } from "../web/model.mjs";
-import { starterWords } from "../web/vocabulary-bank.js";
+import { vocabularyKey } from "../src/shared/model.mjs";
+import { starterWords } from "../src/features/vocabulary/vocabulary-bank.js";
 import { wordLevel } from "../src/features/vocabulary/word-level.js";
 
 const origin = new URL("../upstream/atlas/", import.meta.url);

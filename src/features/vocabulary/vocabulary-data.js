@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { vocabularyCards, vocabularyKey } from "../../../web/model.mjs";
-import { starterWords } from "../../../web/vocabulary-bank.js";
+import { vocabularyCards, vocabularyKey } from "../../shared/model.mjs";
+import { starterWords } from "./vocabulary-bank.js";
 import atlasUrl from "../../generated/atlas-vocabulary.json?url";
 import levels from "../../generated/vocabulary-levels.json";
 import { wordLevels } from "./word-level.js";

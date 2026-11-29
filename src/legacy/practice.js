@@ -1,7 +1,7 @@
 import { en, drills, passages, segments, officialLinks } from './practice-en.js';
 import { zh } from './practice-zh.js';
 
-import {addDays,vocabularyKey} from "./model.mjs";
+import {addDays,vocabularyKey} from "../shared/model.mjs";
 
 const sampleAudio = new URL('./audio/spring-survey.wav', import.meta.url).href;
 const selectedFiles = new Map();

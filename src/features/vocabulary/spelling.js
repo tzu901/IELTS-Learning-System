@@ -1,4 +1,4 @@
-import { vocabularyKey } from "../../../web/model.mjs";
+import { vocabularyKey } from "../../shared/model.mjs";
 
 const normal = text => vocabularyKey(text).replaceAll("’", "'").replace(/[\s-]+/g, " ");
 const same = (a, b) => normal(a) === normal(b) || (/[\s-]/.test(a) && /[\s-]/.test(b));

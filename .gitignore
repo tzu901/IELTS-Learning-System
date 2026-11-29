@@ -10,3 +10,4 @@ __pycache__/
 /web/build/
 /src/generated/
 /cache/
+/web/index.html

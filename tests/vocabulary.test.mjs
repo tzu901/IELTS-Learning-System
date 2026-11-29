@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import * as model from "../web/model.mjs";
+import * as model from "../src/shared/model.mjs";
 
 const today = "2026-11-28";
 const seed = {cue:"robust", answer:"穩健的", deck:"research"};

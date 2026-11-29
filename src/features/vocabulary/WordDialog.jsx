@@ -1,5 +1,5 @@
 import {useId, useLayoutEffect, useRef, useState} from "react";
-import {vocabularyKey} from "../../../web/model.mjs";
+import {vocabularyKey} from "../../shared/model.mjs";
 
 const wordFields = [
   ["cue", "word", 160, true], ["answer", "definition", 360, true], ["example", "example", 600],

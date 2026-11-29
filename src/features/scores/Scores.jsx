@@ -1,8 +1,8 @@
 import {useCallback, useEffect, useRef, useState} from "react";
-import en from "../../../web/desk-en.js";
-import zh from "../../../web/desk-zh.js";
-import {estimateBand, freshScore, overall, profile, skills, sortedScores} from "../../../web/model.mjs";
-import {renderMock} from "../../../web/mock.js";
+import en from "../../shared/desk-en.js";
+import zh from "../../shared/desk-zh.js";
+import {estimateBand, freshScore, overall, profile, skills, sortedScores} from "../../shared/model.mjs";
+import {renderMock} from "./mock.js";
 import {BandRuler} from "../../shared/components/BandRuler.jsx";
 import {CambridgeMock} from "./CambridgeMock.jsx";
 import {DateText, ExternalLink} from "../../shared/components/StudyManagementPage.jsx";

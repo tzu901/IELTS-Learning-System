@@ -1,7 +1,7 @@
 import { en, exercises } from "./studio-en.js";
 import { zh } from "./studio-zh.js";
 import { renderTracker } from "./programmes.js";
-import { request } from "../src/shared/study-store.js";
+import { request } from "../shared/study-store.js";
 
 const MAX_AUDIO_BYTES = 15 * 1024 * 1024;
 const criteriaUrl = "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail";

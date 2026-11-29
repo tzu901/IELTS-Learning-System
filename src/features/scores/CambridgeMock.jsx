@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useRef, useState} from "react";
-import {addDays, estimateBand} from "../../../web/model.mjs";
-import {en} from "../../../web/practice-en.js";
-import {zh} from "../../../web/practice-zh.js";
+import {addDays, estimateBand} from "../../shared/model.mjs";
+import {en} from "../../legacy/practice-en.js";
+import {zh} from "../../legacy/practice-zh.js";
 import {studySeconds} from "../reading-bank/attempt.js";
 import {cambridgeSource, isRepeat, keyId, markForty, remarkAttempts, splitPaste} from "./cambridge.js";
 import "./cambridge.css";

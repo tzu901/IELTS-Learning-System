@@ -1,4 +1,4 @@
-import {mockMinutes as times, skills} from "./model.mjs";
+import {mockMinutes as times, skills} from "../../shared/model.mjs";
 
 const storageKey = "ielts-academic-mock-v1";
 const limits = ["≈30","60","60","11–14"];

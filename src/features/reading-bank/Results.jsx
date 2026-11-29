@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
-import {addDays} from "../../../web/model.mjs";
-import {en} from "../../../web/practice-en.js";
-import {zh} from "../../../web/practice-zh.js";
+import {addDays} from "../../shared/model.mjs";
+import {en} from "../../legacy/practice-en.js";
+import {zh} from "../../legacy/practice-zh.js";
 import {kindLabels, loadPassage} from "./bank-data.js";
 import {markSheet, setAssignments} from "./marking.js";
 

@@ -2,7 +2,7 @@ import {useEffect, useRef, useState, useSyncExternalStore} from "react";
 import {gsap} from "gsap";
 import {useGSAP} from "@gsap/react";
 import {DrawSVGPlugin} from "gsap/DrawSVGPlugin";
-import {defaults, localDay} from "../../web/model.mjs";
+import {defaults, localDay} from "../shared/model.mjs";
 import {backups, bootDesk, completePlanned, createBackup, logStudy, readDesk, restore, review, save, snapshot, subscribeDesk} from "../shared/study-store.js";
 import {Icon} from "../shared/components/Icon.jsx";
 import {AppShell} from "./AppShell.jsx";

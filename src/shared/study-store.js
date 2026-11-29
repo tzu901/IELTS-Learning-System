@@ -1,4 +1,4 @@
-import {dayPlan, defaults, localDay, rateVocabulary} from "../../web/model.mjs";
+import {dayPlan, defaults, localDay, rateVocabulary} from "./model.mjs";
 
 const queue = new Map();
 const listeners = new Set();

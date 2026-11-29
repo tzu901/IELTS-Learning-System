@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {silenceCount,speechMetrics} from "../web/studio.js";
+import {silenceCount,speechMetrics} from "../src/legacy/studio.js";
 
 test("speaking metrics count internal pauses over one second and use transcript time",()=>{
   const signal = new Float32Array(5400);

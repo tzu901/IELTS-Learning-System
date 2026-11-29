@@ -1,5 +1,5 @@
 import {useEffect, useLayoutEffect, useMemo, useRef, useState} from "react";
-import {dateText, vocabularyKey, vocabularyQueue} from "../../../web/model.mjs";
+import {dateText, vocabularyKey, vocabularyQueue} from "../../shared/model.mjs";
 import {Icon} from "../../shared/components/Icon.jsx";
 import {googleTranslateUrl, usePronunciation} from "./pronunciation.js";
 import {activeVocabularyUsage, atLevel, atlasNoticesUrl, buildStudyBank, levelOf, maxNewVocabulary, newVocabularyLimit,

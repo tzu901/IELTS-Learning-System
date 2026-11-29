@@ -64,7 +64,7 @@ test("stylesheets reference the shared palette", () => {
   const stylesheets = readdirSync(src, {recursive: true})
     .filter(path => path.endsWith(".css") && path !== join("styles", "tokens.css"))
     .map(path => join(src, path));
-  stylesheets.push(fileURLToPath(new URL("../web/practice.css", import.meta.url)));
+  stylesheets.push(fileURLToPath(new URL("../src/legacy/practice.css", import.meta.url)));
   for (const path of stylesheets) {
     assert.doesNotMatch(readFileSync(path, "utf8"), /#[\da-f]{3,8}\b|\b(?:rgb|rgba|hsl|hsla|oklab|oklch)\(/i, path);
   }

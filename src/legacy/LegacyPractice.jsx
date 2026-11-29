@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from "react";
-import "../../web/practice.css";
+import "./practice.css";
 
 const practice = new Set(["reading","listening","library"]);
 export function LegacyPractice({route,ui}) {
@@ -16,7 +16,7 @@ export function LegacyPractice({route,ui}) {
     const load=async()=>{
       try {
         const isPractice=practice.has(route);
-        const module=isPractice?await import("../../web/practice.js"):await import("../../web/studio.js");
+        const module=isPractice?await import("./practice.js"):await import("./studio.js");
         if(cancelled) return;
         const draw=isPractice?module.renderPractice:module.renderStudio;
         dispose=await draw(mount, context.current,route);

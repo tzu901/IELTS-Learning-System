@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {dueErrors, isVocabulary, recentErrors, skills} from "../../../web/model.mjs";
+import {dueErrors, isVocabulary, recentErrors, skills} from "../../shared/model.mjs";
 import {DateText} from "../../shared/components/StudyManagementPage.jsx";
 
 function RecallCard({ row, ui, tr, skillName }) {

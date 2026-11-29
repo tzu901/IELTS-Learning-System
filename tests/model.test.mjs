@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {addDays, dayPlan, defaults, estimateBand, freshScore, overall, priorities, profile, weeklyStudy} from "../web/model.mjs";
-import {markAnswers, parseTranscript} from "../web/practice.js";
-import {drills} from "../web/practice-en.js";
+import {addDays, dayPlan, defaults, estimateBand, freshScore, overall, priorities, profile, weeklyStudy} from "../src/shared/model.mjs";
+import {markAnswers, parseTranscript} from "../src/legacy/practice.js";
+import {drills} from "../src/legacy/practice-en.js";
 
 test("overall rounds to the nearest half band with quarter ties up", () => {
   assert.equal(overall({Listening:6.5,Reading:6.5,Writing:5,Speaking:7}),6.5);

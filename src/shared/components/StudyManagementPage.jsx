@@ -1,6 +1,6 @@
-import en from "../../../web/desk-en.js";
-import zh from "../../../web/desk-zh.js";
-import {dateText, skills} from "../../../web/model.mjs";
+import en from "../desk-en.js";
+import zh from "../desk-zh.js";
+import {dateText, skills} from "../model.mjs";
 import "../../styles/management.css";
 
 export function DateText({ day, lang }) {

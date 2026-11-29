@@ -1,4 +1,4 @@
-import {estimateBand} from "../../../web/model.mjs";
+import {estimateBand} from "../../shared/model.mjs";
 import {markSheet, totalMarks} from "./marking.js";
 
 /** Seconds sent to the study log: real time, capped at twice the limit so a session left open does not count. */
