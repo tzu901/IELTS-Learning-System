@@ -6,11 +6,15 @@ A private, bilingual IELTS Academic study desk for a learner reporting **6.0–6
 
 Double-click **Start IELTS.cmd** on Windows or run `python study_server.py` from this folder. Then open [the Study Desk](http://127.0.0.1:8765/). Keep the launcher running while you study. The React interface uses local Tailwind CSS and GSAP assets, and Python 3.10 or later serves the built app and the existing study database.
 
-This workspace already includes the selected Atlas checkout. In a fresh workspace, run these commands from the project folder.
+This workspace already includes the selected Atlas checkout and the ECDICT file. In a fresh workspace, run these commands from the project folder.
 
 ```powershell
 git clone --single-branch --branch main https://github.com/sallowayma-git/IELTS-practice.git upstream/atlas
 git -C upstream/atlas switch --detach 3510cc61e2a55017bcdab2b42f11bdd6ba1108d4
+New-Item -ItemType Directory -Force upstream/ecdict
+curl.exe -L -o upstream/ecdict/ecdict.csv https://raw.githubusercontent.com/skywind3000/ECDICT/9c46923fb81a2eb6c264a3a1689562ea7bc56b6a/ecdict.csv
+curl.exe -L -o upstream/ecdict/LICENSE https://raw.githubusercontent.com/skywind3000/ECDICT/9c46923fb81a2eb6c264a3a1689562ea7bc56b6a/LICENSE
+Get-FileHash upstream/ecdict/ecdict.csv  # must equal d1ecbdf9ee2b920afb6f430ca6b6bb9f559588cf0dff86e04bd255f9390843cc
 npm ci
 npm run build
 python study_server.py
