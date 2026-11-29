@@ -2,8 +2,8 @@ import {useEffect, useLayoutEffect, useMemo, useRef, useState} from "react";
 import {dateText, vocabularyKey, vocabularyQueue} from "../../shared/model.mjs";
 import {Icon} from "../../shared/components/Icon.jsx";
 import {googleTranslateUrl, usePronunciation} from "./pronunciation.js";
-import {activeVocabularyUsage, atLevel, atlasNoticesUrl, buildStudyBank, levelOf, maxNewVocabulary, newVocabularyLimit,
-  useAtlasVocabulary, vocabularyInTopic, vocabularyLevel, wordLevels} from "./vocabulary-data.js";
+import {activeVocabularyUsage, atLevel, atlasNoticesUrl, buildStudyBank, ecdictNoticesUrl, levelOf, maxNewVocabulary, newVocabularyLimit,
+  useAtlasVocabulary, useEcdictVocabulary, vocabularyInTopic, vocabularyLevel, wordLevels} from "./vocabulary-data.js";
 import {LevelChip} from "./Spelling.jsx";
 import {decks, ratings, words} from "./vocabulary-copy.js";
 import {ReviewCard} from "./ReviewCard.jsx";
@@ -37,8 +37,10 @@ export function Vocabulary({ ui }) {
   const day = ui.today();
   const atlasEnabled=Boolean(ui.prefs.vocabAtlas);
   const atlas=useAtlasVocabulary(atlasEnabled);
+  const ecdictEnabled=Boolean(ui.prefs.vocabEcdict);
+  const ecdict=useEcdictVocabulary(ecdictEnabled);
   const newLimit=newVocabularyLimit(ui.prefs.vocabNewLimit);
-  const bank=useMemo(()=>buildStudyBank(ui.records,atlas.rows),[ui.records,ui.generation,atlas.rows]);
+  const bank=useMemo(()=>buildStudyBank(ui.records,atlas.rows,ecdict.rows),[ui.records,ui.generation,atlas.rows,ecdict.rows]);
   const usage=useMemo(()=>activeVocabularyUsage(ui.records,bank),[ui.records,ui.generation,bank]);
   const level=vocabularyLevel(ui.prefs.vocabLevel);
   const summary=vocabularyQueue(atLevel(bank,level),day,deck,newLimit);
@@ -200,7 +202,7 @@ export function Vocabulary({ ui }) {
           <label className="grid min-w-0 gap-1.5">{t("topic")}
             <select className="ui-field" data-topic value={deck} onChange={event => { setDeck(event.target.value); setLimit(pageSize); stopAudio(); }}>
               <option value="">{t("all")}</option>
-              {decks.filter(key=>key!=="atlas"||atlasEnabled).map(key => <option value={key} key={key}>{t(key)}</option>)}
+              {decks.filter(key=>(key!=="atlas"||atlasEnabled)&&(key!=="ecdict"||ecdictEnabled)).map(key => <option value={key} key={key}>{t(key)}</option>)}
             </select>
           </label>
           <label className="grid min-w-0 gap-1.5">{t("level")}
@@ -230,18 +232,21 @@ export function Vocabulary({ ui }) {
         event.preventDefault();
         const data=new FormData(event.currentTarget);
         try {
-          const enabled=data.has("atlas");
-          await ui.save("settings",{...ui.prefs,vocabAtlas:enabled,vocabNewLimit:newVocabularyLimit(Number(data.get("limit")))},"preferences");
-          if(!enabled && deck==="atlas")setDeck("");
+          const enabled=data.has("atlas"),ecdictOn=data.has("ecdict");
+          await ui.save("settings",{...ui.prefs,vocabAtlas:enabled,vocabEcdict:ecdictOn,vocabNewLimit:newVocabularyLimit(Number(data.get("limit")))},"preferences");
+          if(!enabled && deck==="atlas" || !ecdictOn && deck==="ecdict")setDeck("");
           ui.message(t("saved"));
         } catch(error){ui.message(error.message,true);}
       }}>
         <label className="grid gap-1">{t("dailyLimit")}<input className="ui-field w-28" name="limit" data-new-limit type="number" min="0" max={maxNewVocabulary} defaultValue={newLimit} required/></label>
         <label className="flex min-h-11 items-center gap-2"><input type="checkbox" name="atlas" data-atlas-toggle defaultChecked={atlasEnabled}/>{t("enableAtlas")}</label>
+        <label className="flex min-h-11 items-center gap-2"><input type="checkbox" name="ecdict" data-ecdict-toggle defaultChecked={ecdictEnabled}/>{t("enableEcdict")}</label>
         <button className="ui-button">{ui.t("Save settings","儲存設定")}</button>
         <a className="ui-link text-sm" href={atlasNoticesUrl} target="_blank" rel="noreferrer">{t("atlasSource")}</a>
+        <a className="ui-link text-sm" href={ecdictNoticesUrl} target="_blank" rel="noreferrer">{t("ecdictSource")}</a>
       </form>
       {(atlas.loading || atlas.error) && <p className="ui-muted mt-2" role="status">{t(atlas.error?"atlasError":"atlasLoading")}</p>}
+      {(ecdict.loading || ecdict.error) && <p className="ui-muted mt-2" role="status">{t(ecdict.error?"ecdictError":"ecdictLoading")}</p>}
     </details>
 
     <section className="ui-panel vocab-library" aria-labelledby="vocab-bank-heading">

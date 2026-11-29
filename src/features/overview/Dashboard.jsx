@@ -5,7 +5,7 @@ import {addDays, dateText, dayPlan, daysBetween, dueErrors, freshScore, isVocabu
   profile, skills, vocabularyQueue, weekStart, weeklyStudy} from "../../shared/model.mjs";
 import {Icon} from "../../shared/components/Icon.jsx";
 import {BandRuler} from "../../shared/components/BandRuler.jsx";
-import {atLevel,buildStudyBank,newVocabularyLimit,useAtlasVocabulary,vocabularyLevel} from "../vocabulary/vocabulary-data.js";
+import {atLevel,buildStudyBank,newVocabularyLimit,useAtlasVocabulary,useEcdictVocabulary,vocabularyLevel} from "../vocabulary/vocabulary-data.js";
 import {DailyWords} from "../vocabulary/DailyWords.jsx";
 
 import {skillLabels} from "../../shared/study-labels.js";
@@ -33,20 +33,21 @@ export function Dashboard({ui}) {
   const done=new Set(records.filter(r=>r.kind==="plan" && r.data.day===day && r.data.done).map(r=>r.data.skill));
   const marked=plan.filter(([skill])=>done.has(skill)).length;
   const atlas=useAtlasVocabulary(Boolean(prefs.vocabAtlas));
-  const bank=buildStudyBank(records,atlas.rows);
+  const ecdict=useEcdictVocabulary(Boolean(prefs.vocabEcdict));
+  const bank=buildStudyBank(records,atlas.rows,ecdict.rows);
   const cards=vocabularyQueue(atLevel(bank,vocabularyLevel(prefs.vocabLevel)),day,"",newVocabularyLimit(prefs.vocabNewLimit));
   // Wrong options for today's words come from the whole bank, before the level filter.
   const meanings=bank.map(({data})=>data.answer).filter(answer=>typeof answer==="string" && answer);
   const [dailyOpen,setDailyOpen]=useState(false);
   // Today's words open by themselves once a day, after the word lists have loaded.
   useEffect(()=>{
-    if(atlas.loading || !cards.cards.length) return;
+    if(atlas.loading || ecdict.loading || !cards.cards.length) return;
     try {
       if(localStorage.getItem("ielts-daily-words")===day) return;
       localStorage.setItem("ielts-daily-words",day);
     } catch { return; }
     setDailyOpen(true);
-  },[atlas.loading,cards.cards.length>0,day]);
+  },[atlas.loading,ecdict.loading,cards.cards.length>0,day]);
   const mistakes=dueErrors(records.filter(row=>!isVocabulary(row)),day).length;
   const hours=weeklyStudy(records,day).reduce((sum,entry)=>sum+entry.seconds,0)/3600;
   const completion=marked===plan.length;

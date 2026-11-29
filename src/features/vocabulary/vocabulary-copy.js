@@ -1,4 +1,4 @@
-export const decks = ["argument", "trends", "discussion", "research", "personal", "atlas"];
+export const decks = ["argument", "trends", "discussion", "research", "personal", "atlas", "ecdict"];
 export const ratings = ["again", "hard", "good", "easy"];
 
 export const words = {
@@ -12,6 +12,11 @@ export const words = {
   enableAtlas: ["Include new Atlas words", "加入 Atlas 新單字"], dailyLimit: ["New words per day", "每日新字上限"],
   atlasLoading: ["Loading Atlas wordlist…", "正在載入 Atlas 單字庫…"],
   atlasError: ["Atlas wordlist couldn’t load. Turn Atlas off and back on to retry.", "無法載入 Atlas 單字庫。請關閉後重新開啟。"],
+  ecdict: ["ECDICT IELTS supplement", "ECDICT 雅思補充"],
+  enableEcdict: ["Include ECDICT IELTS words", "加入 ECDICT 雅思補充字"],
+  ecdictLoading: ["Loading ECDICT wordlist…", "正在載入 ECDICT 單字庫…"],
+  ecdictError: ["ECDICT wordlist couldn’t load. Turn ECDICT off and back on to retry.", "無法載入 ECDICT 單字庫。請關閉後重新開啟。"],
+  ecdictSource: ["ECDICT source and notices", "ECDICT 來源及授權"],
   atlasSource: ["IELTS Core source and notices", "IELTS Core 來源及授權"], ipa: ["Phonetic transcription", "音標"],
   mode: ["Practice mode", "練習方式"], recall: ["Recall the meaning", "看單字想意思"], cloze: ["Fill in the blank", "看例句填空"],
   recallPrompt: ["What does it mean?", "這個字是什麼意思？"], clozePrompt: ["What’s the missing word?", "空格裡是哪個單字？"], spell: ["Listen and spell", "聽音拼字"],

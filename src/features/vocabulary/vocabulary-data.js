@@ -4,7 +4,10 @@ import { starterWords } from "./vocabulary-bank.js";
 import atlasUrl from "../../generated/atlas-vocabulary.json?url";
 import levels from "../../generated/vocabulary-levels.json";
 import { wordLevels } from "./word-level.js";
+import { mergeDecks } from "./bank-merge.js";
+import ecdictUrl from "../../generated/ecdict-vocabulary.json?url";
 export { default as atlasNoticesUrl } from "../../generated/atlas-vocabulary-notices.txt?url";
+export { default as ecdictNoticesUrl } from "../../generated/ecdict-vocabulary-notices.txt?url";
 
 export { wordLevels };
 // Words the user added themselves have no level unless they are also in the Atlas or starter lists.
@@ -16,10 +19,10 @@ export function atLevel(bank, level) {
   return level ? bank.filter(({ data }) => !isNew(data) || (levelOf(data) ?? level) === level) : bank;
 }
 
-const noAtlas = [];
-let catalog;
+const noRows = [];
+const catalogs = new Map();
 
-export function useAtlasVocabulary(enabled) {
+function useWordList(url, label, enabled) {
   const [rows, setRows] = useState(null);
   const [error, setError] = useState(false);
 
@@ -27,45 +30,49 @@ export function useAtlasVocabulary(enabled) {
     if (!enabled || rows) return;
     let current = true;
     setError(false);
-    catalog ??= fetch(atlasUrl).then(response => {
-      if (!response.ok) throw new Error("Atlas vocabulary unavailable");
+    if (!catalogs.has(url)) catalogs.set(url, fetch(url).then(response => {
+      if (!response.ok) throw new Error(label + " vocabulary unavailable");
       return response.json();
     }).catch(error => {
-      catalog = null;
+      catalogs.delete(url);
       throw error;
-    });
-    catalog.then(terms => { if (current) setRows(terms); }, () => { if (current) setError(true); });
+    }));
+    catalogs.get(url).then(terms => { if (current) setRows(terms); }, () => { if (current) setError(true); });
     return () => { current = false; };
   }, [enabled, rows]);
 
-  return { rows: enabled && rows ? rows : noAtlas, loading: enabled && !rows && !error, error: enabled && error };
+  return { rows: enabled && rows ? rows : noRows, loading: enabled && !rows && !error, error: enabled && error };
 }
+
+export const useAtlasVocabulary = enabled => useWordList(atlasUrl, "Atlas", enabled);
+export const useEcdictVocabulary = enabled => useWordList(ecdictUrl, "ECDICT", enabled);
 
 export const maxNewVocabulary = 30;
 export function newVocabularyLimit(value) {
   return Number.isInteger(value) ? Math.min(maxNewVocabulary, Math.max(0, value)) : 6;
 }
 
-export function buildStudyBank(records, atlasRows = noAtlas) {
-  const bank = vocabularyCards(records, starterWords);
-  if (!atlasRows.length) return bank;
+const slug = key => key.replace(/[^a-z0-9]+/g, "-");
 
-  const indexes = new Map(bank.map(({ data }, index) => [vocabularyKey(data.cue), index]));
-  for (const atlas of atlasRows) {
-    const key = vocabularyKey(atlas.cue);
-    const index = indexes.get(key);
-    if (index === undefined) {
-      indexes.set(key, bank.length);
-      const id = "vocab-atlas-" + key.replace(/[^a-z0-9]+/g, "-");
-      bank.push({ id, kind: "error", data: {
+export function buildStudyBank(records, atlasRows = noRows, ecdictRows = noRows) {
+  const bank = vocabularyCards(records, starterWords);
+  if (!atlasRows.length && !ecdictRows.length) return bank;
+
+  return mergeDecks(bank, [
+    {
+      rows: atlasRows,
+      make: atlas => ({ id: "vocab-atlas-" + slug(vocabularyKey(atlas.cue)), kind: "error", data: {
         ...atlas, skill: "Vocabulary", source: "IELTS Atlas", deck: "atlas", atlas: true, starter: true, vocabNew: true,
-      } });
-    } else {
-      const row = bank[index];
-      bank[index] = { ...row, data: { ...row.data, atlas: true, ...(atlas.ipa && !row.data.ipa && { ipa: atlas.ipa }) } };
-    }
-  }
-  return bank;
+      } }),
+      enrich: (row, atlas) => ({ ...row, data: { ...row.data, atlas: true, ...(atlas.ipa && !row.data.ipa && { ipa: atlas.ipa }) } }),
+    },
+    {
+      rows: ecdictRows,
+      make: entry => ({ id: "vocab-ecdict-" + slug(vocabularyKey(entry.cue)), kind: "error", data: {
+        ...entry, skill: "Vocabulary", source: "ECDICT", deck: "ecdict", vocabNew: true,
+      } }),
+    },
+  ], vocabularyKey);
 }
 
 export function vocabularyInTopic(data, deck) {
