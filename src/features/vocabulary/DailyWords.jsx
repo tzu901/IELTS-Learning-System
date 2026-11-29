@@ -14,7 +14,7 @@ const isNew = data => data.vocabNew || !data.due;
 // Today's queue as a short modal. Each word takes three steps: choose its meaning from the English, spell the English
 // from the meaning, then check. One review is saved per check: both right → Good; either wrong → Again, and the word
 // comes back once more at the end.
-export function DailyWords({ ui, cards, meanings, open, onClose }) {
+export function DailyWords({ ui, cards, meanings, deckMeanings = {}, open, onClose }) {
   const dialog = useRef(null);
   const focus = useRef(null);
   const field = useRef(null);
@@ -26,7 +26,7 @@ export function DailyWords({ ui, cards, meanings, open, onClose }) {
 
   // The options are drawn once, when the word comes up, and kept until it is checked.
   const enter = (list, index) => list[index]
-    ? { index, step: "choose", options: meaningChoices(list[index].data.answer, meanings), picked: null, typed: "" }
+    ? { index, step: "choose", options: meaningChoices(list[index].data.answer, meanings, Math.random, deckMeanings[list[index].data.deck]), picked: null, typed: "" }
     : { index, step: "done" };
 
   useEffect(() => {

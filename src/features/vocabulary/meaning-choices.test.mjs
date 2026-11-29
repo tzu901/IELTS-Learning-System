@@ -28,7 +28,7 @@ test("the other meanings are drawn from the whole pool, not its first entries", 
 
 const tagged = ["n. 書", "v. 跑", "a. 快的", "vt. 拿", "n./v. 計畫"];
 const plain = ["減輕", "證實", "預測"];
-const others = (answer, pool, r) => meaningChoices(answer, pool, () => r).filter(c => c !== answer);
+const others = (answer, pool, r, own) => meaningChoices(answer, pool, () => r, own).filter(c => c !== answer);
 
 test("the wrong options have the answer's shape: no part-of-speech tag when the answer has none", () => {
   for (const r of [0, 0.3, 0.6, 0.99]) {
@@ -64,4 +64,20 @@ test("bracketed IPA is taken out of a meaning as shown; grammar notes stay", () 
 test("options are the meanings as shown: no IPA, judged by the shown shape, and never two alike", () => {
   const choices = meaningChoices("[ˈtendə(r)] a. 嫩的", ["a. 嫩的", "[ˈtendə] a. 嫩的", ...plain, "n. 書", "v. 跑", "vt. 拿"], () => 0.5);
   assert.deepEqual([...choices].sort(), ["a. 嫩的", "n. 書", "v. 跑", "vt. 拿"].sort());
+});
+
+test("distractors come from the answer's own list when it has at least three other usable meanings", () => {
+  const own = ["A", "x1", "x2", "x3"], bank = [...own, "y1", "y2", "y3", "y4"];
+  for (const r of [0, 0.3, 0.6, 0.99]) {
+    assert.deepEqual(others("A", bank, r, own).sort(), ["x1", "x2", "x3"]);
+  }
+});
+
+test("fewer than three usable meanings in the answer's own list: the whole bank is used", () => {
+  const own = ["A", "x1", "x1", " A "], bank = [...own, "y1", "y2", "y3"];
+  const seen = new Set();
+  for (const r of [0, 0.3, 0.6, 0.99]) others("A", bank, r, own).forEach(c => seen.add(c));
+  assert.ok([...seen].some(c => c.startsWith("y")));
+  assert.equal(meaningChoices("A", bank, () => 0.5, own).length, 4);
+  assert.equal(meaningChoices("A", bank, () => 0.5, undefined).length, 4);
 });

@@ -12,9 +12,9 @@ This workspace already includes the selected Atlas checkout and the ECDICT file.
 git clone --single-branch --branch main https://github.com/sallowayma-git/IELTS-practice.git upstream/atlas
 git -C upstream/atlas switch --detach 3510cc61e2a55017bcdab2b42f11bdd6ba1108d4
 New-Item -ItemType Directory -Force upstream/ecdict
-curl.exe -L -o upstream/ecdict/ecdict.csv https://raw.githubusercontent.com/skywind3000/ECDICT/9c46923fb81a2eb6c264a3a1689562ea7bc56b6a/ecdict.csv
-curl.exe -L -o upstream/ecdict/LICENSE https://raw.githubusercontent.com/skywind3000/ECDICT/9c46923fb81a2eb6c264a3a1689562ea7bc56b6a/LICENSE
-Get-FileHash upstream/ecdict/ecdict.csv  # must equal d1ecbdf9ee2b920afb6f430ca6b6bb9f559588cf0dff86e04bd255f9390843cc
+curl.exe -L --fail -o upstream/ecdict/ecdict.csv https://raw.githubusercontent.com/skywind3000/ECDICT/9c46923fb81a2eb6c264a3a1689562ea7bc56b6a/ecdict.csv
+curl.exe -L --fail -o upstream/ecdict/LICENSE https://raw.githubusercontent.com/skywind3000/ECDICT/9c46923fb81a2eb6c264a3a1689562ea7bc56b6a/LICENSE
+Get-FileHash upstream/ecdict/ecdict.csv  # must equal d1ecbdf9ee2b920afb6f430ca6b6bb9f559588cf0dff86e04bd255f9390843cc (the comparison is case-insensitive)
 npm ci
 npm run build
 python study_server.py

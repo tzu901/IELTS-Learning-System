@@ -38,6 +38,9 @@ export function Dashboard({ui}) {
   const cards=vocabularyQueue(atLevel(bank,vocabularyLevel(prefs.vocabLevel)),day,"",newVocabularyLimit(prefs.vocabNewLimit));
   // Wrong options for today's words come from the whole bank, before the level filter.
   const meanings=bank.map(({data})=>data.answer).filter(answer=>typeof answer==="string" && answer);
+  // ...unless the answer's own word list has enough of them, so one list's writing style does not give the answer away.
+  const deckMeanings={};
+  for(const {data} of bank) if(data.deck && typeof data.answer==="string" && data.answer) (deckMeanings[data.deck]??=[]).push(data.answer);
   const [dailyOpen,setDailyOpen]=useState(false);
   // Today's words open by themselves once a day, after the word lists have loaded.
   useEffect(()=>{
@@ -149,6 +152,6 @@ export function Dashboard({ui}) {
         </div>)}
       </section>
     </div>
-    <DailyWords ui={ui} cards={cards.cards} meanings={meanings} open={dailyOpen} onClose={()=>setDailyOpen(false)}/>
+    <DailyWords ui={ui} cards={cards.cards} meanings={meanings} deckMeanings={deckMeanings} open={dailyOpen} onClose={()=>setDailyOpen(false)}/>
   </div>;
 }

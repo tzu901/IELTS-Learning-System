@@ -21,9 +21,14 @@ function draw(list, count, random) {
 
 // The answer and up to three other meanings, in random order, all as shown, so no two look alike. The other meanings
 // have the answer's shape (tagged or not) when the pool has enough of them, so the format never gives the answer away.
-export function meaningChoices(answer, pool, random = Math.random) {
+// When `own` (the meanings of the answer's own word list) holds at least three usable others, they are drawn from it
+// alone, so a list's writing style (ECDICT's "；vt. …", Atlas's "，") cannot tell the answer from the rest; otherwise
+// from the whole `pool`.
+export function meaningChoices(answer, pool, random = Math.random, own = undefined) {
   const correct = shownMeaning(answer);
-  const candidates = [...new Set(pool.map(shownMeaning))].filter(meaning => meaning && meaning !== correct);
+  const usable = list => [...new Set(list.map(shownMeaning))].filter(meaning => meaning && meaning !== correct);
+  const ownCandidates = own ? usable(own) : [];
+  const candidates = ownCandidates.length >= MAX_DISTRACTORS ? ownCandidates : usable(pool);
   const tagged = POS_TAG.test(correct);
   const alike = draw(candidates.filter(meaning => POS_TAG.test(meaning) === tagged), MAX_DISTRACTORS, random);
   const rest = candidates.filter(meaning => POS_TAG.test(meaning) !== tagged);
