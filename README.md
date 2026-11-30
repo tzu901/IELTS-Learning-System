@@ -71,15 +71,6 @@ The resource catalogue records metadata and provenance. Keep your PDFs and audio
 
 `web/` holds build output only (`web/build/` and the copied `web/index.html`); the Python server serves it from there. [React’s file structure guide](https://zh-hant.legacy.reactjs.org/docs/faq-structure.html)
 
-## Project notes
-
-- [Design rules and visual history](.doc/DESIGN.md)
-- [Repository comparison](.doc/REPOSITORY_COMPARISON.md)
-- [Architecture audit](.doc/ARCHITECTURE_AUDIT.md)
-- [Feature matrix](.doc/FEATURE_MATRIX.md)
-- [Security and licence review](.doc/SECURITY_AND_LICENSE_REVIEW.md)
-- [Study and implementation roadmap](.doc/DEVELOPMENT_ROADMAP.md)
-
 ## Verify locally
 
 Run `npm test` and `python -m unittest discover -s tests` for planning, storage and pronunciation adapter checks. Use `npm run build` after editing React files, or `npm run dev` in a separate terminal to watch for changes while Python serves the app. To run the Edge browser checks, start an isolated instance and run the following with Node.js and Playwright CLI.
