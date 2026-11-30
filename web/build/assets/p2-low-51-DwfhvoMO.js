@@ -1,0 +1,97 @@
+var e={id:`p2-low-51`,title:`The gender gap in New Zealand’s high school examination results`,zh:`紐西蘭考試成績的性別差異`,category:`P2`,frequency:`low`,month:``,passage:`<h2>READING PASSAGE 2</h2>
+            <p>You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2 below.</p>
+            <h3>The gender gap in New Zealand's high school examination results</h3>
+            <h4>Results from New Zealand's new national examinations for secondary schools are giving that country some cause for concern.</h4>
+            <p><strong>A</strong> The issue is the difference in pass rates between the sexes: at each level of the examination and across all school types, the difference is about 10 percentage points. Girls are doing better in every subject, and those in girls-only schools are taking top honours. The results are not a surprise: high school girls have been outperforming boys academically for more than a decade. It is an international phenomenon, and within Australia was the subject of much debate and controversy. Within New Zealand back in the 1980s, there was a concerted campaign, called 'Girls Can Do Anything', which was aimed at lifting girls' participation rates, achievement levels and aspirations. This was so successful that the pendulum has now swung to the other extreme. Views differ on how worried people should be. After all, for much of history, girls were excluded from any form of education, and this new phenomenon could be seen as a temporary over-correction before the balance is righted.</p>
+            <p><strong>B</strong> However the New Zealand State Ministry of Education says it is taking the issue seriously. It is working with a reference group on boys' education which has been set up, and it has commissioned an Australian academic to report on interventions that have been found to work for boys, drawing particularly on Australia's experience. But some, such as former prison manager Celia Lashlie, the author of a book for parents of teenage boys, believe there is still resistance within the Education Ministry towards doing anything about the problem.</p>
+            <p><strong>C</strong> Education Ministry learning policy manager Steve Benson says that the 'National Certificate in Educational Achievement', or NCEA, as New Zealand's high school exams are called, is useful to employers and to universities because it provides a fine-grained picture of pupils' performance in every aspect of a subject, rather than just a pass or fail in an overall area. ‘In most parts of the curriculum, for example in maths, there isn't really a gender gap. But literacy is a different matter. Even boys who are good at writing tend not to write so much. There's actually a quantity issue.'</p>
+            <p><strong>D</strong> The discrepancy in reading and writing skills between males and females shows up as early as preschool, and the difference is clear by the time these children enter high school. Not being good at literacy was not such a problem in the old days when many students left school for manual jobs after Year 11. But nowadays many more stay on to higher education, and almost all jobs require literacy skills. Roger Moses, the headmaster of Wellington College, says that the written content of NCEA papers is more demanding than the previous system of secondary school qualifications in New Zealand, even in subjects such as statistics and accounting.</p>
+            <p><strong>E</strong> New Zealand 15-year-olds do very well in international reading tests, but beneath this average lies a wide variance, with New Zealand European girls most represented at the top and New Zealand Pacific Island boys at the bottom. Yet some European girls drop out, and some Pacific Island boys excel. In other words, the range in performance within each gender group is much greater than the gender differences. Ethnic differences, and differences in socio-economic status, may be more significant than the simple boy/girl explanation.</p>
+            <p><strong>F</strong> This makes the Education Ministry nervous about pushing solutions that emphasise stereotyped gender differences, rather than looking at underachievement as a whole. Rob Burroughs, principal of Linwood High School in Christchurch, agrees. For three years his school ran separate boys' classes to try to address the disparity in performance, before abandoning them. The research showed that the boys did better in their own class than in the co-educational environment. But when he looked at which teachers they had, and how well those teachers' other classes did, it became clear that the difference was, instead, to do with the quality of instruction.</p>
+            <p><strong>G</strong> At Onslow College, Dr Stuart Martin would do away with the NCEA Level 1 exam if he could. He says that in Year 11, aged 15, boys are simply not mature enough to cope. 'They tend to think that just passing is enough, and that it's not necessary to work hard for a Merit or an Excellence grade. Often they are busy with other activities and part-time jobs. Boys' competitive instinct tends to come out later in their schooling years, especially if there is money attached or other tangible rewards. By 17, boys are catching up academically with the girls, and by the end of Year 13, boys are again winning the top prizes.'</p>
+            <p><strong>H</strong> Boys in single-sex schools do better in NCEA across all levels, something economist Brian Easton reported after analysing data from the first year of NCEA's implementation. He said the results were valid, even when socio-economic status was taken into account. Dr Paul Baker, head of Waitaki Boys' High School in Oamaru, agrees. He thinks that although it is possible for all schools to do more to boost boys' performance, it is easier in a boys' school, where activities cannot be ‘captured by girls'.</p>
+            <div></div>
+        <div></div>`,groups:[{kind:`summary_completion`,questions:[`q1`,`q2`,`q3`],html:`<h3>Questions</h3><div>
+                <h4>Questions 14–16</h4>
+                <p>Complete the summary below.</p>
+                <p>Choose <strong>NO MORE THAN TWO WORDS</strong> from the passage for each answer.</p>
+                <div>
+                    <h4>High school assessment in New Zealand</h4>
+                    <p>
+                        New Zealanders are worried at the outcomes of their high school assessment system, because the <strong>14</strong> <span data-gap="14">14</span> of girls are higher than those of boys by 10%. A gender gap has been apparent for over a <strong>15</strong> <span data-gap="15">15</span>. This situation is not unique to New Zealand, and has been noticed in <strong>16</strong> <span data-gap="16">16</span> also.
+                    </p>
+                </div>
+            </div>`},{kind:`table_completion`,questions:[`q4`,`q5`,`q6`,`q7`],html:`<div>
+                 <h4>Questions 17–20</h4>
+                <p>Reading Passage 2 has eight paragraphs, <strong>A–H</strong>.</p>
+                <p>Which paragraph contains the following information?</p>
+                <div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>17</strong> an advantage of New Zealand's secondary school tests</td>
+                                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                            </tr>
+                            <tr>
+                                <td><strong>18</strong> a mention of current government initiatives to boost male achievement</td>
+                                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                            </tr>
+                            <tr>
+                                <td><strong>19</strong> when gender difference in literacy skills first becomes evident</td>
+                                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                            </tr>
+                            <tr>
+                                <td><strong>20</strong> findings that relate academic achievement to race</td>
+                                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>`},{kind:`matching`,questions:[`q8`,`q9`,`q10`,`q11`,`q12`,`q13`],html:`<div>
+                <h4>Questions 21–26</h4>
+                <p>Look at the following people (Questions 21–26) and the list of statements below.</p>
+                <p>Match each person with the correct statement, <strong>A–H</strong>.</p>
+                <div>
+                    <p><strong>21</strong> Celia Lashlie</p>
+                    <span data-gap="21">21</span>
+                </div>
+                <div>
+                    <p><strong>22</strong> Steve Benson</p>
+                    <span data-gap="22">22</span>
+                </div>
+                 <div>
+                     <p><strong>23</strong> Roger Moses</p>
+                    <span data-gap="23">23</span>
+                </div>
+                 <div>
+                    <p><strong>24</strong> Rob Burroughs</p>
+                    <span data-gap="24">24</span>
+                </div>
+                <div>
+                    <p><strong>25</strong> Stuart Martin</p>
+                    <span data-gap="25">25</span>
+                </div>
+                <div>
+                    <p><strong>26</strong> Paul Baker</p>
+                    <span data-gap="26">26</span>
+                </div>
+                <div>
+                    <strong>List of Statements</strong>
+                    <div>
+                        <div>A Boys gain lower marks on NCEA if they attend an all-boys' school.</div>
+                        <div>B Boys are disadvantaged by girls tending to take over at school.</div>
+                        <div>C Good teaching is more important than whether classrooms are single-sex or mixed.</div>
+                        <div>D Mathematical skills were not so important in the past.</div>
+                        <div>E The difference in achievement between schoolboys and girls is only evident in some subjects.</div>
+                        <div>F Older boys are more motivated to study than younger boys.</div>
+                        <div>G The NCEA exams have higher literacy standards than past exams did.</div>
+                        <div>H The New Zealand government is reluctant to take action on behalf of boys.</div>
+                    </div>
+                </div>
+            </div>`}],sheet:[{qid:`q1`,n:14,label:`14`,marks:1,kind:`summary_completion`,type:`text`,accept:[`pass rates`]},{qid:`q2`,n:15,label:`15`,marks:1,kind:`summary_completion`,type:`text`,accept:[`decade`]},{qid:`q3`,n:16,label:`16`,marks:1,kind:`summary_completion`,type:`text`,accept:[`Australia`]},{qid:`q4`,n:17,label:`17`,marks:1,kind:`table_completion`,type:`choice`,options:[{value:`A`,label:``},{value:`B`,label:``},{value:`C`,label:``},{value:`D`,label:``},{value:`E`,label:``},{value:`F`,label:``},{value:`G`,label:``},{value:`H`,label:``}],accept:[`C`]},{qid:`q5`,n:18,label:`18`,marks:1,kind:`table_completion`,type:`choice`,options:[{value:`A`,label:``},{value:`B`,label:``},{value:`C`,label:``},{value:`D`,label:``},{value:`E`,label:``},{value:`F`,label:``},{value:`G`,label:``},{value:`H`,label:``}],accept:[`B`]},{qid:`q6`,n:19,label:`19`,marks:1,kind:`table_completion`,type:`choice`,options:[{value:`A`,label:``},{value:`B`,label:``},{value:`C`,label:``},{value:`D`,label:``},{value:`E`,label:``},{value:`F`,label:``},{value:`G`,label:``},{value:`H`,label:``}],accept:[`D`]},{qid:`q7`,n:20,label:`20`,marks:1,kind:`table_completion`,type:`choice`,options:[{value:`A`,label:``},{value:`B`,label:``},{value:`C`,label:``},{value:`D`,label:``},{value:`E`,label:``},{value:`F`,label:``},{value:`G`,label:``},{value:`H`,label:``}],accept:[`E`]},{qid:`q8`,n:21,label:`21`,marks:1,kind:`matching`,type:`choice`,options:[{value:`A`,label:`Boys gain lower marks on NCEA if they attend an all-boys' school.`},{value:`B`,label:`Boys are disadvantaged by girls tending to take over at school.`},{value:`C`,label:`Good teaching is more important than whether classrooms are single-sex or mixed.`},{value:`D`,label:`Mathematical skills were not so important in the past.`},{value:`E`,label:`The difference in achievement between schoolboys and girls is only evident in some subjects.`},{value:`F`,label:`Older boys are more motivated to study than younger boys.`},{value:`G`,label:`The NCEA exams have higher literacy standards than past exams did.`},{value:`H`,label:`The New Zealand government is reluctant to take action on behalf of boys.`}],accept:[`H`]},{qid:`q9`,n:22,label:`22`,marks:1,kind:`matching`,type:`choice`,options:[{value:`A`,label:`Boys gain lower marks on NCEA if they attend an all-boys' school.`},{value:`B`,label:`Boys are disadvantaged by girls tending to take over at school.`},{value:`C`,label:`Good teaching is more important than whether classrooms are single-sex or mixed.`},{value:`D`,label:`Mathematical skills were not so important in the past.`},{value:`E`,label:`The difference in achievement between schoolboys and girls is only evident in some subjects.`},{value:`F`,label:`Older boys are more motivated to study than younger boys.`},{value:`G`,label:`The NCEA exams have higher literacy standards than past exams did.`},{value:`H`,label:`The New Zealand government is reluctant to take action on behalf of boys.`}],accept:[`E`]},{qid:`q10`,n:23,label:`23`,marks:1,kind:`matching`,type:`choice`,options:[{value:`A`,label:`Boys gain lower marks on NCEA if they attend an all-boys' school.`},{value:`B`,label:`Boys are disadvantaged by girls tending to take over at school.`},{value:`C`,label:`Good teaching is more important than whether classrooms are single-sex or mixed.`},{value:`D`,label:`Mathematical skills were not so important in the past.`},{value:`E`,label:`The difference in achievement between schoolboys and girls is only evident in some subjects.`},{value:`F`,label:`Older boys are more motivated to study than younger boys.`},{value:`G`,label:`The NCEA exams have higher literacy standards than past exams did.`},{value:`H`,label:`The New Zealand government is reluctant to take action on behalf of boys.`}],accept:[`G`]},{qid:`q11`,n:24,label:`24`,marks:1,kind:`matching`,type:`choice`,options:[{value:`A`,label:`Boys gain lower marks on NCEA if they attend an all-boys' school.`},{value:`B`,label:`Boys are disadvantaged by girls tending to take over at school.`},{value:`C`,label:`Good teaching is more important than whether classrooms are single-sex or mixed.`},{value:`D`,label:`Mathematical skills were not so important in the past.`},{value:`E`,label:`The difference in achievement between schoolboys and girls is only evident in some subjects.`},{value:`F`,label:`Older boys are more motivated to study than younger boys.`},{value:`G`,label:`The NCEA exams have higher literacy standards than past exams did.`},{value:`H`,label:`The New Zealand government is reluctant to take action on behalf of boys.`}],accept:[`C`]},{qid:`q12`,n:25,label:`25`,marks:1,kind:`matching`,type:`choice`,options:[{value:`A`,label:`Boys gain lower marks on NCEA if they attend an all-boys' school.`},{value:`B`,label:`Boys are disadvantaged by girls tending to take over at school.`},{value:`C`,label:`Good teaching is more important than whether classrooms are single-sex or mixed.`},{value:`D`,label:`Mathematical skills were not so important in the past.`},{value:`E`,label:`The difference in achievement between schoolboys and girls is only evident in some subjects.`},{value:`F`,label:`Older boys are more motivated to study than younger boys.`},{value:`G`,label:`The NCEA exams have higher literacy standards than past exams did.`},{value:`H`,label:`The New Zealand government is reluctant to take action on behalf of boys.`}],accept:[`F`]},{qid:`q13`,n:26,label:`26`,marks:1,kind:`matching`,type:`choice`,options:[{value:`A`,label:`Boys gain lower marks on NCEA if they attend an all-boys' school.`},{value:`B`,label:`Boys are disadvantaged by girls tending to take over at school.`},{value:`C`,label:`Good teaching is more important than whether classrooms are single-sex or mixed.`},{value:`D`,label:`Mathematical skills were not so important in the past.`},{value:`E`,label:`The difference in achievement between schoolboys and girls is only evident in some subjects.`},{value:`F`,label:`Older boys are more motivated to study than younger boys.`},{value:`G`,label:`The NCEA exams have higher literacy standards than past exams did.`},{value:`H`,label:`The New Zealand government is reluctant to take action on behalf of boys.`}],accept:[`B`]}],notes:[{label:`Paragraph A`,text:`問題在於兩性之間通過率的差異：在考試的每個級別和所有型別的學校中，差距大約為10個百分點。女生在每一門科目上的表現都更好，而女校的女生更是名列前茅。這一結果並不令人意外：十多年來，高中女生在學業上一直優於男生。這是一個國際現象，在澳大利亞曾引發了大量爭論和討論。早在20世紀80年代的紐西蘭，就有一場名為“女孩無所不能”（Girls Can Do Anything）的聯合運動，旨在提高女生的參與率、成就水平和志向。這場運動非常成功，以至於如今天平已經擺向了另一個極端。人們對這一問題應該有多擔憂看法不一。畢竟，在歷史的大部分時期，女孩被排斥在任何形式的教育之外，而這一新現象可以被視為在平衡被糾正之前的暫時性過度矯正。`},{label:`Paragraph B`,text:`然而，紐西蘭國家教育部表示正在認真對待這一問題。教育部正在與一個已成立的男孩教育參考小組合作，並委託一位澳大利亞學者就已被證明對男孩有效的干預措施撰寫報告，特別借鑑澳大利亞的經驗。但也有一些人，例如前監獄管理者、著有一本關於青春期男孩家長書籍的西莉亞·拉什利（Celia Lashlie），認為教育部內部仍然存在對解決這一問題的牴觸情緒。`},{label:`Paragraph C`,text:`教育部學習政策經理史蒂夫·本森（Steve Benson）表示，紐西蘭高中考試被稱為“國家教育成就證書”（NCEA），它對僱主和大學都很有用，因為它提供了學生在一門學科各個方面的細緻表現圖景，而不僅僅是整個領域的通過或失敗。“在大部分課程中，例如數學方面，實際上並不存在性別差異。但讀寫能力則是另一回事。即使是擅長寫作的男生也往往寫得不多。實際上存在一個數量問題。”`},{label:`Paragraph D`,text:`男性和女性在閱讀和寫作技能方面的差異早在學前階段就已顯現，到這些孩子進入高中時差異已經非常明顯。在過去，讀寫能力不好並不是什麼大問題，因為許多學生在11年級後就離開學校去做體力勞動工作。但如今，更多人繼續接受高等教育，而且幾乎所有工作都需要讀寫技能。惠靈頓學院校長羅傑·摩西（Roger Moses）表示，NCEA試卷的書面內容要求比紐西蘭之前的中學資格考試製度更高，甚至在統計學和會計學等學科中也是如此。`},{label:`Paragraph E`,text:`紐西蘭15歲的學生在國際閱讀測試中表現非常出色，但在這一平均水平之下存在著巨大的差異：紐西蘭歐裔女生在高分段佔比最高，而紐西蘭太平洋島裔男生則在低分段佔比最高。然而，一些歐裔女生也會輟學，一些太平洋島裔男生也會表現優異。換句話說，每個性別組內部的表現差異遠大於性別之間的差異。族裔差異和社會經濟地位差異可能比簡單的男/女解釋更為重要。`},{label:`Paragraph F`,text:`這使得教育部對於推出強調刻板性別差異的解決方案感到不安，而更傾向於將學業不佳視為一個整體問題來看待。克賴斯特徹奇林伍德高中的校長羅布·伯勒斯（Rob Burroughs）對此表示同意。他的學校曾開設了三年的男生單獨班級，試圖解決成績差異問題，但最終放棄了。研究表明，男生在自己的班級中比在男女混合的教育環境中表現更好。但當他考察了這些班級配備的教師以及這些教師其他班級的表現後，發現差異實際上與教學質量有關。`},{label:`Paragraph G`,text:`在昂斯洛學院（Onslow College），斯圖爾特·馬丁博士（Dr Stuart Martin）表示如果可以的話，他會取消NCEA一級考試。他說，在11年級、15歲時，男生根本不夠成熟，無法應對。“他們往往認為只要及格就夠了，沒有必要為了獲得'良好'或'優秀'等級而努力學習。他們常常忙於其他活動和兼職工作。男生的競爭本能往往在學生生涯後期才會顯現出來，尤其是當有金錢或其他有形獎勵掛鉤時。到了17歲，男生在學業上正在追趕女生，而到13年級結束時，男生又開始贏得最高獎項。”`},{label:`Paragraph H`,text:`在男校就讀的男生在NCEA各級別考試中表現更好，經濟學家布萊恩·伊斯頓（Brian Easton）在分析NCEA實施第一年的資料後報告了這一發現。他說，即使考慮了社會經濟地位因素，這一結果仍然成立。奧馬魯懷塔基男校（Waitaki Boys' High School）校長保羅·貝克博士（Dr Paul Baker）表示同意。他認為，雖然所有學校都可以為提升男生的表現做更多工作，但在男校中更容易實現，因為在那裡活動不會被女生“佔據”。`}],explain:{}};export{e as default};

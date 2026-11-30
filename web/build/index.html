@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#e4e6e7">
+  <script>
+    try {
+      if (localStorage.getItem("ielts-theme") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+        document.querySelector('meta[name="color-scheme"]').content = "dark";
+      }
+    } catch { /* Keep the light default if storage is unavailable. */ }
+  </script>
+  <title>IELTS Study Desk</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2355636a'/%3E%3Cpath d='M10 12h7l3 2 3-2h7v14h-7l-3 2-3-2h-7z' fill='none' stroke='%23f7f8f8' stroke-width='2'/%3E%3Cpath d='M20 14v14' stroke='%23f7f8f8' stroke-width='2'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="/build/assets/index-BjtpZ1jo.js"></script>
+  <link rel="stylesheet" crossorigin href="/build/assets/index-DabMVVQZ.css">
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>
