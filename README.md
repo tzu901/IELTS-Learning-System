@@ -1,7 +1,5 @@
 # IELTS Study Desk
 
-A private, bilingual IELTS Academic study desk for a learner reporting **6.0–6.5** and aiming for **7.5–8.0** before June 2027. The workspace pairs IELTS Atlas with original drills, revision and PhD application practice.
-
 ## Open the desk
 
 Double-click **Start IELTS.cmd** on Windows or run `python study_server.py` from this folder. Then open [the Study Desk](http://127.0.0.1:8765/). Keep the launcher running while you study. The React interface uses local Tailwind CSS and GSAP assets, and Python 3.10 or later serves the built app and the existing study database.
